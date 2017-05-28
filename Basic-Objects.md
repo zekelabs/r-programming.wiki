@@ -32,9 +32,9 @@ seq() - Produces a numeric sequence
 #### Logical Vectors
 TRUE
 FALSE
-> z > 4
+* z > 4
 [1] FALSE FALSE  TRUE  TRUE  TRUE  TRUE  TRUE
->
+
 > c(1,2) > c(2,1)
 [1] FALSE  TRUE
 > c(2,3) > c(1,2,-1,3)
