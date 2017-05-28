@@ -1,0 +1,56 @@
+### Vector
+* vector is a group of primitive values of the same type. 
+* It can be a group of numbers, true/false values, texts, and values of some other type. 
+* It is one of the building blocks of all R objects.
+
+#### Numeric vectors
+ 1.5
+numeric(5) - create a zero vector of given length
+c(1,2,3,4) - combine several vectors & make one
+> c(1,2,3,4)
+[1] 1 2 3 4
+> x
+ [1] 0 0 0 0 0 0 0 0 0 0
+> c(x,5)
+ [1] 0 0 0 0 0 0 0 0 0 0 5
+> d = c(1,2)
+> m = c(5,6)
+>
+> z = c(d,m)
+> z
+[1] 1 2 5 6
+> z = c(d,m,c(8,8,8))
+> z
+[1] 1 2 5 6 8 8 8
+
+seq() - Produces a numeric sequence
+ seq(1,10,2)
+[1] 1 3 5 7 9
+ seq(3, length.out =10)
+[1]  3  4  5  6  7  8  9 10 11 12
+
+#### Logical Vectors
+TRUE
+FALSE
+> z > 4
+[1] FALSE FALSE  TRUE  TRUE  TRUE  TRUE  TRUE
+>
+> c(1,2) > c(2,1)
+[1] FALSE  TRUE
+> c(2,3) > c(1,2,-1,3)
+[1]  TRUE  TRUE  TRUE FALSE
+>
+> c(2>1,3>2,2>-1,3>3)
+[1]  TRUE  TRUE  TRUE FALSE
+
+> 1 %in% c(1,2,3)
+[1] TRUE
+>
+> 10 %in% c(1,2,3)
+[1] FALSE
+>
+> c(1,4) %in% c(1,2,3,4,5)
+[1] TRUE TRUE
+>
+> c(1,8) %in% c(1,2,3,4,5)
+[1]  TRUE FALSE
