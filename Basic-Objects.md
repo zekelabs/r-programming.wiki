@@ -54,3 +54,94 @@ FALSE
 >
 > c(1,8) %in% c(1,2,3,4,5)
 [1]  TRUE FALSE
+
+#### Character Vector
+> "hello world"
+[1] "hello world"
+>
+>
+> c("hello","world")
+[1] "hello" "world"
+>
+>
+>
+> d = c("hello","world")
+> e = c("hello","world")
+>
+> d == e
+[1] TRUE TRUE
+>
+>
+>
+>
+> c("hello","world") = "hello, world"
+Error in c("hello", "world") = "hello, world" :
+  target of assignment expands to non-language object
+> c("hello","world") == "hello, world"
+[1] FALSE FALSE
+>
+>
+> 'Hi "Hello" how are you'
+[1] "Hi \"Hello\" how are you"
+> cat('Hi "Hello" how are you')
+Hi "Hello" how are you>
+
+#### Subsetting Vectors
+> v1 <- c(1,2,3,4)
+> v1[2]
+[1] 2
+> v1[1]
+[1] 1
+> v1[0]
+numeric(0)
+> v1[2:4]
+[1] 2 3 4
+> v1[-1]
+[1] 2 3 4
+>
+>
+>
+> v1[-1]
+[1] 2 3 4
+> v1[-3]
+[1] 1 2 4
+>
+> v1[v1 <= 2]
+numeric(0)
+> v1
+[1] 11  5 55 55 77 77
+>
+>
+>
+>
+>
+> v1[v1 <= 22]
+[1] 11  5
+> v1 <= 22
+[1]  TRUE  TRUE FALSE FALSE FALSE FALSE
+> mask = v1 <= 22
+>
+>
+> v1[mask]
+[1] 11  5
+>
+> v1[v1 ^ 2 - v1 + 1 >= 0]
+[1] 11  5 55 55 77 77
+>
+>
+>
+> v1^ 2
+[1]  121   25 3025 3025 5929 5929
+>
+>
+>
+> v1 ^ 2 - v1 + 1
+[1]  111   21 2971 2971 5853 5853
+>
+>
+> v1 ^ 2
+[1]  121   25 3025 3025 5929 5929
+
+#### Named Vectors
+
+
