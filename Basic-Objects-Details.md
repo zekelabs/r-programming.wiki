@@ -29,107 +29,123 @@ x
 [1] 1.5
 There are multiple ways to create a numeric vector. We can call numeric() to create a zero vector of a given length:
 
-    `numeric (10)`
-    `[1] 0 0 0 0 0 0 0 0 0 0`
+    numeric (10)
+    [1] 0 0 0 0 0 0 0 0 0 0
 
 We can also use c() to combine several vectors to make one vector. The simplest case is, for example, to combine several single-element vectors to be a multi-element vector:
 
-`c(1, 2, 3, 4, 5)`
-`[1] 1 2 3 4 5`
+    c(1, 2, 3, 4, 5)
+    [1] 1 2 3 4 5
+
 We can also combine a mixture of single-element vectors and multi-element vectors and obtain a vector with the same elements as we previously created:
 
-c(1, 2, c(3, 4, 5))
-[1] 1 2 3 4 5
+    c(1, 2, c(3, 4, 5))
+    [1] 1 2 3 4 5
+
 To create a series of consecutive integers, the : operator will easily do the trick.
 
-1:5
-[1] 1 2 3 4 5
+    1:5
+    [1] 1 2 3 4 5
+
 Precisely speaking, the preceding code produces an integer vector instead of a numeric vector. In many cases, their difference is not that important. We will cover this topic later.
 
 A more general way to produce a numeric sequence is seq(). For example, the following code produces a numeric vector of a sequence from 1 to 10 by increment 2:
 
-seq(1, 10, 2)
-[1] 1 3 5 7 9
+    seq(1, 10, 2)
+    [1] 1 3 5 7 9
+
 Functions like seq() have many arguments. We can call such a function by supplying all the arguments, but it is not necessary in most cases. Most functions provide reasonable default values for some arguments, which makes it easier for us to call them. In this case, we only need to specify the argument that we would like to modify from its default value.
 
 For example, we can create another numeric vector that starts from 3 with the length 10 by specifying the length.out argument:
 
-seq(3, length.out = 10)
-[1] 3 4 5 6 7 8 9 10 11 12
+    seq(3, length.out = 10)
+    [1] 3 4 5 6 7 8 9 10 11 12 
+
 A function call like the above uses a named argument length.out so that other arguments are kept default and only this argument is modified.
 
 There are many ways in which we can define numeric vectors, but we should always be careful when we use :, an example is shown as follows:
 
-1 + 1:5
-[1] 2 3 4 5 6
+    1 + 1:5
+    [1] 2 3 4 5 6 
+
 As the result shows, 1 + 1:5 does not mean a sequence from 2 to 5, but from 2 to 6. It is because : has higher priority than +, which results in evaluating 1:5 first and adding 1 to each entry, yielding the sequence you see in the result. We will cover the priority of operators later.
 
-Logical vector
+**Logical vector**
 In contrast to numeric vectors, a logical vector stores a group of TRUE or FALSE values. They are basically yes or no to denote the answers to a group of logical questions.
 
 The simplest logical vectors are TRUE and FALSE themselves:
 
-TRUE
-[1] TRUE
+    TRUE
+    [1] TRUE
 A more usual way to obtain a logical vector is to ask logical questions about R objects. For example, we can ask R whether 1 is greater than 2:
 
-1 > 2
-[1] FALSE
+    1 > 2
+    [1] FALSE
+
 The answer is yes, represented by TRUE. Sometimes, it is verbose to write TRUE and FALSE; so, we can use T as an abbreviation for TRUE and F for FALSE. If we want to perform multiple comparisons at the same time, we can directly use numeric vectors in the question:
 
-c(1, 2) > 2
-[1] FALSE FALSE
+    c(1, 2) > 2
+    [1] FALSE FALSE
 R interprets this expression as the element-wise comparison between c(1, 2) and 2. In other words, it is equivalent to c(1 > 2, 2 > 2).
 
 We can compare two multi-element numeric vectors as long as the length of the longer vector is a multiple of that of the shorter one:
 
-c(1, 2) > c(2, 1)
-[1] FALSE TRUE
+    c(1, 2) > c(2, 1)
+    [1] FALSE TRUE
+
 The preceding code is equivalent to c(1 > 2, 2 > 1). To demonstrate how two vectors of different lengths are compared, see the following example::
 
-c(2, 3) > c(1, 2, -1, 3)
-[1] TRUE TRUE TRUE FALSE
+    c(2, 3) > c(1, 2, -1, 3)
+    [1] TRUE TRUE TRUE FALSE
+
 This may confuse you a bit. The computing mechanism recycles the shorter vector and works like c(2 > 1, 3 > 2, 2 > -1, 3 > 3). More specifically, the shorter vector will by recycled to finish all the comparisons for each element in the longer vector.
 
 In R, several logical binary operators are defined, such as == to denote equality, > for greater-than, >= for greater-or-equals-to, < for less-than, and <= for less-than-or-equals-to. Moreover, R provides some other additional logical operators like %in% to tell whether each element in the left-hand side vector is contained by the right-hand side vector:
 
-1 %in% c(1, 2, 3)
-[1] TRUE
-c(1, 4) %in% c(1, 2, 3)
-[1] TRUE FALSE
+    1 %in% c(1, 2, 3)
+    [1] TRUE
+    c(1, 4) %in% c(1, 2, 3)
+    [1] TRUE FALSE
+
 You may notice that all the equality operators perform recycling but %in% does not. Instead, it always works by iterating over the vector on the left and works like c(1 %in% c(1, 2, 3), 4 %in% c(1, 2, 3)) in the preceding example.
 
 Character vector
 A character vector is a group of strings. Here, a character does not mean literally a single letter or symbol in a language, but it means a string like this is a string. Both double quotation marks and single quotation mark, can be used to create a character vector, as follows:
 
-"hello, world!"
-[1] "hello, world!"
-'hello, world!'
-[1] "hello, world!"
+    "hello, world!"
+    [1] "hello, world!"
+    'hello, world!'
+    [1] "hello, world!"
+
 We can also use the combine function c() to construct a multi-element character vector:
 
-c("Hello", "World")
-[1] "Hello" "World"
+    c("Hello", "World")
+    [1] "Hello" "World"
+
 We can use == to tell whether two vectors have equal values in corresponding positions; this applies to character vectors too:
 
-c("Hello", "World") == c('Hello', 'World')
-[1] TRUE TRUE
+    c("Hello", "World") == c('Hello', 'World')
+    [1] TRUE TRUE
+
 The character vectors are equal because " and ' both work to create a string and do not affect its value:
 
-c("Hello", "World") == "Hello, World"
-[1] FALSE FALSE
+    c("Hello", "World") == "Hello, World"
+    [1] FALSE FALSE
+
 The previous expression yields both FALSE because neither Hello nor World  equals Hello, World. The only difference between the two quotation marks is the behavior when you create a string containing quotation marks.
 
 If you use " to create a string (a single-element character vector) containing " itself, you need to type " to escape " inside the string to prevent the interpreter from regarding " in the string as the close quotation mark of the string.
 
 The following examples demonstrate the escaping of quotation marks. The code uses cat() to print the given text:
 
-cat("Is "You" a Chinese name?")
-Is "You" a Chinese name?
+    cat("Is "You" a Chinese name?")
+    Is "You" a Chinese name?
+
 If you feel that this is not easy to read, you may well use ' to create the string, which can be easier:
 
-cat('Is "You" a Chinese name?')
-Is "You" a Chinese name?
+    cat('Is "You" a Chinese name?')
+    Is "You" a Chinese name?
+
 In other words, " allows ' in the string without escaping, and ' allows " in the string without escaping.
 
 Now we know the basic things about creating numeric vectors, logical vectors, and character vectors. In fact, we also have complex vectors and raw vectors in R. Complex vectors are vectors of complex values, such as c(1 + 2i, 2 + 3i). Raw vectors basically store raw binary data that is represented in the hexadecimal form. These two types of vectors are much less frequently used, but they share many behaviors with the three types of vectors we have covered.
@@ -146,34 +162,40 @@ Each of the following lines gets a specific subset of v1.
 
 For example, we can get the second element:
 
-v1[2]
-[1] 2
+    v1[2]
+    [1] 2
+
 We can get the second to fourth elements:
 
-v1[2:4]
-[1] 2 3 4
+    v1[2:4]
+    [1] 2 3 4
+
 We can get all elements except the third one:
 
-v1[-3]
-[1] 1 2 4
+    v1[-3]
+    [1] 1 2 4
 The patterns are clear—we can put any numeric vector inside the square brackets after the vector to extract a corresponding subset:
 
-a <- c(1, 3)v1[a]
-[1] 1 3
+    a <- c(1, 3)v1[a]
+    [1] 1 3
+
 All the preceding examples perform subsetting by position, that is, we get a subset of a vector by specifying the positions of elements. Using negative numbers will exclude those elements. One thing to notice is that you can't use positive numbers and negative numbers together:
 
-v1[c(1, 2, -3)]
+    v1[c(1, 2, -3)]
+
 Error in v1[c(1, 2, -3)]: only 0's may be mixed with negative subscripts
 What if we subset the vector using positions beyond the range of the vector? The following example tries to get a subset of v1 from the third element to the nonexisting sixth element:
 
-v1[3:6]
-[1] 3 4 NA NA
+    v1[3:6]
+    [1] 3 4 NA NA
+
 As we can see, the nonexisting positions end up in missing values represented by NA. In real-world data, missing values are common. The good part is that all arithmetic calculations with NA also result in NA for consistency. On the other hand, however, it takes extra effort to deal with data because it may not be safe to assume that the data contains no missing values.
 
 Another way to subset a vector is using logical vectors. We can supply an equal-length logical vector to determine whether each entry should be extracted:
 
-v1[c(TRUE, FALSE, TRUE, FALSE)]
-[1] 1 3
+    v1[c(TRUE, FALSE, TRUE, FALSE)]
+    [1] 1 3
+
 More than subsetting, we can overwrite a specific subset of a vector like this:
 
 v1[2] <- 0
