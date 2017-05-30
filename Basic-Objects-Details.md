@@ -29,12 +29,12 @@ x
 [1] 1.5
 There are multiple ways to create a numeric vector. We can call numeric() to create a zero vector of a given length:
 
-numeric (10)
-[1] 0 0 0 0 0 0 0 0 0 0
+`numeric (10)`
+`[1] 0 0 0 0 0 0 0 0 0 0`
 We can also use c() to combine several vectors to make one vector. The simplest case is, for example, to combine several single-element vectors to be a multi-element vector:
 
-c(1, 2, 3, 4, 5)
-[1] 1 2 3 4 5
+`c(1, 2, 3, 4, 5)`
+`[1] 1 2 3 4 5`
 We can also combine a mixture of single-element vectors and multi-element vectors and obtain a vector with the same elements as we previously created:
 
 c(1, 2, c(3, 4, 5))
