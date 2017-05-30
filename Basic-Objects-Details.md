@@ -157,7 +157,8 @@ If we want to access some specific entries or a subset of a vector, subsetting a
 
 First, we create a simple numeric vector and assign it to v1:
 
-v1 <- c(1, 2, 3, 4)
+    v1 <- c(1, 2, 3, 4)
+
 Each of the following lines gets a specific subset of v1.
 
 For example, we can get the second element:
@@ -174,6 +175,7 @@ We can get all elements except the third one:
 
     v1[-3]
     [1] 1 2 4
+
 The patterns are clear—we can put any numeric vector inside the square brackets after the vector to extract a corresponding subset:
 
     a <- c(1, 3)v1[a]
@@ -201,107 +203,119 @@ More than subsetting, we can overwrite a specific subset of a vector like this:
 v1[2] <- 0
 In this case, v1 becomes the following:
 
-v1
-[1] 1 0 3 4
+    v1
+    [1] 1 0 3 4
+
 We can also overwrite multiple elements at different positions at the same time:
 
-v1[2:4] <- c(0, 1, 3)
+    v1[2:4] <- c(0, 1, 3)
+
 Now, v1 becomes the following:
 
-v1
-[1] 1 0 1 3
+    v1
+    [1] 1 0 1 3
 Like subsetting, logical selectors are also accepted for overwriting:
 
-v1[c(TRUE, FALSE, TRUE, FALSE)] <- c(3, 2)
+    v1[c(TRUE, FALSE, TRUE, FALSE)] <- c(3, 2)
+
 As you may expect, v1 becomes the following:
 
-v1
-[1] 3 0 2 3
+    v1
+    [1] 3 0 2 3
+
 A useful implication of this operation is selecting entries by logical criterion. For example, the following code picks out all elements that are not greater than 2 in v1:
 
-v1[v1 <= 2]
-[1] 0 2
+    v1[v1 <= 2]
+    [1] 0 2
+
 A more complex selection criterion also works. The following example picks out all elements of v1 that satisfy x2 - x + 1 > 0 :
 
-v1[v1 ^ 2 - v1 + 1 >= 0]
-[1] 3 0 2 3
+    v1[v1 ^ 2 - v1 + 1 >= 0]
+    [1] 3 0 2 3
+
 To replace all entries that satisfy x <= 2 with 0, we can call the following:
 
-v1[v1 <= 2] <- 0
+    v1[v1 <= 2] <- 0
+
 As you may expect, v1 becomes the following:
 
-v1
-[1] 3 0 0 3
+    v1
+    [1] 3 0 0 3
+
 If we overwrite the vector at a nonexisting entry, the vector will automatically expand with the unassigned value being NA as missing values:
 
-v1[10] <- 8
-v1
-[1] 3 0 0 3 NA NA NA NA NA 8
-Named vectors
+    v1[10] <- 8
+    v1
+    [1] 3 0 0 3 NA NA NA NA NA 8
+
+**Named vectors**
 A named vector is not a specific type of vector parallel to a numeric or logical vector. It is a vector with names corresponding to the elements. We can give names to a vector when we create it:
 
-x <- c(a = 1, b = 2, c = 3)
-x
-a b c
-1 2 3
+    x <- c(a = 1, b = 2, c = 3)
+    x
+    a b c
+    1 2 3
 Then, we can access the elements with a single-valued character vector:
 
-x["a"]
-a
-1
+    x["a"]
+    a
+    1
 We can also get multiple elements with a character vector:
 
-x[c("a", "c")]
-a c
-1 3
+    x[c("a", "c")]
+    a c
+    1 3
 If the character vector has duplicate elements, the selection will result in selecting duplicate elements:
 
-x[c("a", "a", "c")]
-a a c
-1 1 3
+    x[c("a", "a", "c")]
+    a a c
+    1 1 3
 In addition to this, all other operations to a vector also perfectly work for named vectors.
 
 We can get the names of a vector with names():
 
-names(x)
-[1] "a" "b" "c"
+    names(x)
+    [1] "a" "b" "c"
 The names of a vector are not fixed. We can change the names of a vector by assigning another character vector to its names.
 
-names(x) <- c("x", "y", "z")
-x["z"]
-z
-3
+    names(x) <- c("x", "y", "z")
+    x["z"]
+    z
+    3
+
 If the names are no longer needed, we can simply remove the vector's names using NULL, a special object that represents undefined value:
 
 names(x) <- NULL
-x
-[1] 1 2 3
+    x
+    [1] 1 2 3
 You may wonder what happens when the name does not exist at all. Let's experiment with the original x value:
 
-x <- c(a = 1, b = 2, c = 3)
-x["d"]
-<NA>
-NA
+    x <- c(a = 1, b = 2, c = 3)
+    x["d"]
+    <NA>
+    NA
+
 By intuition, accessing a nonexisting element should produce an error. However, the result is not an error but a vector of a single missing value with a missing name:
 
-names(x["d"])
-[1] NA
+    names(x["d"])
+    [1] NA
 If you provide a character vector in which some names exist but others do not, the resulting vector will preserve the length of the selection vector:
 
-x[c("a", "d")]
-a <NA>
-1 NA
+    x[c("a", "d")]
+    a <NA>
+    1 NA
 Extracting an element
 While [] creates a subset of a vector, [[]] extracts an element from a vector. A vector is like ten boxes of candy, [] gets you three boxes of candy, but [[]] opens a box and gets you a candy from it.
 
 For simple vectors, using [] and [[]] to get one element will produce the same result. However, in some cases, they have different behaviors. For example, subsetting a named vector using one entry and extracting an element from it will produce different results:
 
-x <- c(a =  1, b = 2, c = 3)
-x["a"]
-a
-1
-x[["a"]]
-[1] 1
+    x <- c(a =  1, b = 2, c = 3)
+    x["a"]
+    a
+    1
+    x[["a"]]
+    [1] 1
+
 The metaphor of candy boxes makes it easier to understand. The x["a"] argument gives you the box of candy labeled "a", while x[["a"]] gives you the candy in the box labeled "a".
 
 Since [[]] only extracts one element, it does not work with vectors of more than one element:
